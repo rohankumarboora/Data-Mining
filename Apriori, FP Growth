@@ -1,0 +1,93 @@
+import pandas as pd
+from mlxtend.frequent_patterns import apriori, association_rules
+
+data = {
+    'Transaction': [1, 2, 3, 4, 5],
+    'Items Purchased': [
+        ['Milk', 'Onion', 'Nutmeg', 'Kidney Beans', 'Eggs', 'Yogurt'],
+        ['Dill', 'Onion', 'Nutmeg', 'Kidney Beans', 'Eggs', 'Yogurt'],
+        ['Milk', 'Apple', 'Kidney Beans', 'Eggs'],
+        ['Milk', 'Unicorn', 'Corn', 'Kidney Beans', 'Yogurt'],
+        ['Corn', 'Onion', 'Onion', 'Kidney Beans', 'Ice cream', 'Eggs']
+    ]
+}
+
+# Create a fresh DataFrame each time the cell is executed
+df = pd.DataFrame(data)
+df
+df_exploded = df.explode('Items Purchased')
+df_crosstab = pd.crosstab(df_exploded['Transaction'], df_exploded['Items Purchased'])
+df_final = df_crosstab.astype(bool)
+df_final
+# Apriori Algorithm
+frequent_itemsets = apriori(df_final, min_support = 0.4, use_colnames = True)
+rules = association_rules(frequent_itemsets, metric = "confidence", min_threshold = 0.5)
+print(frequent_itemsets)
+filtered_rules = rules[['antecedents', 'consequents', 'support', 'confidence']]
+print(filtered_rules)
+frequent_itemsets = apriori(df_final, min_support = 0.2, use_colnames = True)
+rules = association_rules(frequent_itemsets, metric = "confidence", min_threshold = 0.5)
+print(frequent_itemsets)
+filtered_rules = rules[['confidence', 'lift']]
+print(filtered_rules)
+ # FP Growth Algorithm
+import pandas as pd
+from mlxtend.frequent_patterns import fpgrowth, association_rules
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import fpgrowth
+from mlxtend.frequent_patterns import association_rules
+transactions = [
+    ['Milk', 'Onion', 'Nutmeg', 'Kidney Beans', 'Eggs', 'Yogurt'],
+    ['Dill', 'Onion', 'Nutmeg', 'Kidney Beans', 'Eggs', 'Yogurt'],
+    ['Milk', 'Apple', 'Kidney Beans', 'Eggs'],
+    ['Milk', 'Unicorn', 'Corn', 'Kidney Beans', 'Yogurt'],
+    ['Corn', 'Onion', 'Onion', 'Kidney Beans', 'Ice cream', 'Eggs']
+]
+te = TransactionEncoder()
+te_ary = te.fit(transactions).transform(transactions)
+df = pd.DataFrame(te_ary, columns = te.columns_)
+frequent_itemsets = fpgrowth(df, min_support = 0.4, use_colnames = True)
+rules = association_rules(frequent_itemsets, metric = "confidence", min_threshold = 0.4)
+filtered_rules = rules[['confidence', 'lift']]
+print(frequent_itemsets)
+print(filtered_rules)
+ # FP Growth Algorithm
+import pandas as pd
+from mlxtend.frequent_patterns import fpgrowth, association_rules
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import fpgrowth
+from mlxtend.frequent_patterns import association_rules
+transactions = [
+    ['Milk', 'Onion', 'Nutmeg', 'Kidney Beans', 'Eggs', 'Yogurt'],
+    ['Dill', 'Onion', 'Nutmeg', 'Kidney Beans', 'Eggs', 'Yogurt'],
+    ['Milk', 'Apple', 'Kidney Beans', 'Eggs'],
+    ['Milk', 'Unicorn', 'Corn', 'Kidney Beans', 'Yogurt'],
+    ['Corn', 'Onion', 'Onion', 'Kidney Beans', 'Ice cream', 'Eggs']
+]
+te = TransactionEncoder()
+te_ary = te.fit(transactions).transform(transactions)
+df = pd.DataFrame(te_ary, columns = te.columns_)
+frequent_itemsets = fpgrowth(df, min_support = 0.4, use_colnames = True)
+rules = association_rules(frequent_itemsets, metric = "confidence", min_threshold = 0.4)
+filtered_rules = rules[['confidence', 'lift']]
+print(frequent_itemsets)
+print(filtered_rules)
+!pip install pyfpgrowth
+import pyfpgrowth
+patterns = pyfpgrowth.find_frequent_patterns(transactions, 2)
+rules = pyfpgrowth.generate_association_rules(patterns, 0.5)
+print("Frequent Patterns: ")
+print(patterns)
+print("\nAssociation Rules: ")
+print(rules)
+import numpy as np
+new_transactions = [['Milk', np.nan, 'Kidney Beans', 'Eggs', 'Yogurt'],
+ ['Dill', 'Onion', 'Nutmeg', np.nan, 'Eggs', 'Yogurt'],
+ ['Milk', np.nan, 'Kidney Beans', 'Eggs'],
+ ['Milk', 'Unicorn', 'Corn', np.nan],
+ [np.nan, 'Onion', 'Kidney Beans', 'Ice cream', 'Eggs']]
+frequent_itemsets = fpgrowth(df, min_support = 0.2, use_colnames = True)
+rules = association_rules(frequent_itemsets, metric = "confidence", min_threshold = 0.5)
+filtered_rules = rules[['confidence', 'lift']]
+print(frequent_itemsets)
+print(filtered_rules)
